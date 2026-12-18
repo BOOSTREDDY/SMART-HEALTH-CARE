@@ -3,3 +3,4 @@ mysql-connector-python>=9.0
 scikit-learn>=1.5
 numpy
 pandas
+scikit-learn==1.9.1
