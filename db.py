@@ -4,7 +4,7 @@ import mysql.connector
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "your_mysql_password",
+    "password": "admin@123",
     "database": "smart_healthcare",
 }
 
