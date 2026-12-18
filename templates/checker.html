@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Check symptoms - Smart Healthcare{% endblock %}
+{% block content %}
+<h2>What symptoms do you have?</h2>
+<p class="muted">Select at least 2. The more accurate your choices, the better the suggestion.</p>
+
+<form method="POST" action="{{ url_for('predict') }}" id="symptom-form">
+    <input type="search" id="symptom-search" class="search" placeholder="Search symptoms (e.g. fever)">
+
+    <div class="chip-grid" id="symptom-grid">
+        {% for s in symptoms %}
+        <label class="chip" data-name="{{ pretty(s)|lower }}">
+            <input type="checkbox" name="symptoms" value="{{ s }}">
+            <span>{{ pretty(s) }}</span>
+        </label>
+        {% endfor %}
+    </div>
+    <p class="muted"><span id="selected-count">0</span> selected</p>
+
+    <fieldset class="location-box">
+        <legend>Where are you?</legend>
+        <label>City<input type="text" name="city" value="{{ session.get('city','') }}" placeholder="e.g. Hyderabad"></label>
+        <input type="hidden" name="lat" id="lat">
+        <input type="hidden" name="lon" id="lon">
+        <button type="button" class="btn btn-ghost" id="locate-btn">Use my current location</button>
+        <span id="locate-status" class="muted"></span>
+    </fieldset>
+
+    <button class="btn" type="submit">Find hospitals</button>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Tell us your symptoms. We point you to the right hospital.</h1>
+        <p>Pick the symptoms you have, see which type of doctor to visit, and find nearby hospitals ranked by distance and patient ratings.</p>
+        <div class="hero-actions">
+            {% if session.get('user_id') %}
+                <a class="btn" href="{{ url_for('checker') }}">Check my symptoms</a>
+            {% else %}
+                <a class="btn" href="{{ url_for('register') }}">Create free account</a>
+                <a class="btn btn-ghost" href="{{ url_for('login') }}">I already have one</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <aside class="signboard" aria-label="How it works">
+        <div class="sign-row"><span class="sign-icon blue">1</span><div><strong>Select symptoms</strong><small>Fever, cough, chest pain...</small></div></div>
+        <div class="sign-row"><span class="sign-icon green">2</span><div><strong>Get a speciality</strong><small>Cardiologist, Dermatologist...</small></div></div>
+        <div class="sign-row"><span class="sign-icon amber">3</span><div><strong>Pick a hospital</strong><small>{{ total_hospitals }} hospitals listed</small></div></div>
+    </aside>
+</section>
+
+<section class="features">
+    <div><h3>Symptom-based prediction</h3><p>A machine learning model compares your symptoms with known patterns.</p></div>
+    <div><h3>Nearby hospitals</h3><p>Allow location access and the nearest matching hospitals come first.</p></div>
+    <div><h3>Ratings and comparison</h3><p>Read patient reviews and compare up to 3 hospitals side by side.</p></div>
+</section>
+{% endblock %}

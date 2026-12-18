@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Hospitals - Smart Healthcare{% endblock %}
+{% block content %}
+<h2>All hospitals</h2>
+<form method="GET" class="filter-bar">
+    <label>Speciality
+        <select name="speciality">
+            <option value="">All</option>
+            {% for sp in specialities %}<option value="{{ sp }}" {% if sp == speciality %}selected{% endif %}>{{ sp }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>City<input type="text" name="city" value="{{ city }}" placeholder="Any city"></label>
+    <label>Sort by
+        <select name="sort">
+            <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Best rating</option>
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>Name (A-Z)</option>
+        </select>
+    </label>
+    <button class="btn" type="submit">Apply</button>
+</form>
+
+{% if hospitals %}
+<form method="GET" action="{{ url_for('compare') }}">
+    <div class="hospital-list">
+        {% for h in hospitals %}
+        <article class="hospital-row">
+            <input type="checkbox" class="compare-box" name="ids" value="{{ h.id }}" aria-label="Compare {{ h.name }}">
+            <div class="hospital-main">
+                <h3><a href="{{ url_for('hospital_detail', hospital_id=h.id) }}">{{ h.name }}</a></h3>
+                <p class="muted">{{ h.address }}</p>
+                <p class="tags">{% for sp in h.specialities.split(',') %}<span class="tag">{{ sp }}</span>{% endfor %}</p>
+            </div>
+            <div class="hospital-side">
+                <span class="rating">{{ h.rating }} / 5</span>
+                {% if h.emergency %}<span class="badge-emergency">24x7 emergency</span>{% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <button class="btn btn-ghost" type="submit">Compare selected (2-3)</button>
+</form>
+{% else %}
+<div class="empty">No hospitals match these filters. Clear the filters and try again.</div>
+{% endif %}
+{% endblock %}

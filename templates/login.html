@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Log in - Smart Healthcare{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h2>Log in</h2>
+    <form method="POST">
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button class="btn" type="submit">Log in</button>
+    </form>
+    <p class="form-note">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if hospital else 'Add' }} hospital - Smart Healthcare{% endblock %}
+{% block content %}
+<section class="form-card wide">
+    <h2>{{ 'Edit hospital' if hospital else 'Add hospital' }}</h2>
+    <form method="POST">
+        <label>Hospital name<input type="text" name="name" value="{{ hospital.name if hospital }}" required></label>
+        <div class="two-col">
+            <label>City<input type="text" name="city" value="{{ hospital.city if hospital }}" required></label>
+            <label>Phone<input type="text" name="phone" value="{{ hospital.phone if hospital }}"></label>
+        </div>
+        <label>Address<input type="text" name="address" value="{{ hospital.address if hospital }}"></label>
+        <div class="two-col">
+            <label>Latitude<input type="number" step="any" name="latitude" value="{{ hospital.latitude if hospital and hospital.latitude is not none }}"></label>
+            <label>Longitude<input type="number" step="any" name="longitude" value="{{ hospital.longitude if hospital and hospital.longitude is not none }}"></label>
+        </div>
+        <div class="two-col">
+            <label>Number of beds<input type="number" name="beds" min="0" value="{{ hospital.beds if hospital else 0 }}"></label>
+            <label class="check"><input type="checkbox" name="emergency" {% if hospital and hospital.emergency %}checked{% endif %}> 24x7 emergency service</label>
+        </div>
+        <fieldset>
+            <legend>Specialities available</legend>
+            <div class="chip-grid">
+                {% for sp in specialities %}
+                <label class="chip"><input type="checkbox" name="specialities" value="{{ sp }}"
+                    {% if hospital and sp in hospital.specialities.split(',') %}checked{% endif %}><span>{{ sp }}</span></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <button class="btn" type="submit">Save hospital</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin_home') }}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

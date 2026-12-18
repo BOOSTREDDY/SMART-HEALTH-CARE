@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ hospital.name }} - Smart Healthcare{% endblock %}
+{% block content %}
+<section class="detail-head">
+    <div>
+        <h2>{{ hospital.name }}</h2>
+        <p class="muted">{{ hospital.address }}, {{ hospital.city }}</p>
+        <p class="tags">{% for sp in hospital.specialities.split(',') %}<span class="tag">{{ sp }}</span>{% endfor %}</p>
+    </div>
+    <div class="hospital-side">
+        <span class="rating">{{ hospital.rating }} / 5</span>
+        {% if hospital.emergency %}<span class="badge-emergency">24x7 emergency</span>{% endif %}
+    </div>
+</section>
+
+<dl class="facts">
+    <div><dt>Phone</dt><dd>{{ hospital.phone or 'Not listed' }}</dd></div>
+    <div><dt>Beds</dt><dd>{{ hospital.beds }}</dd></div>
+    {% if hospital.latitude %}
+    <div><dt>Map</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps?q={{ hospital.latitude }},{{ hospital.longitude }}">Open in Google Maps</a></dd></div>
+    {% endif %}
+</dl>
+
+<h3>Rate this hospital</h3>
+<form method="POST" class="review-form">
+    <label>Rating
+        <select name="rating" required>
+            <option value="5">5 - Excellent</option><option value="4">4 - Good</option>
+            <option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option>
+        </select>
+    </label>
+    <label>Comment (optional)<input type="text" name="comment" maxlength="300"></label>
+    <button class="btn" type="submit">Save review</button>
+</form>
+
+<h3>Patient reviews</h3>
+{% for r in reviews %}
+<div class="review"><strong>{{ r.name }}</strong> <span class="rating-small">{{ r.rating }} / 5</span><p>{{ r.comment or 'No comment.' }}</p></div>
+{% else %}
+<div class="empty">No reviews yet. Be the first to review this hospital.</div>
+{% endfor %}
+{% endblock %}

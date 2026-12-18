@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin - Smart Healthcare{% endblock %}
+{% block content %}
+<div class="admin-head">
+    <div><h2>Admin panel</h2><p class="muted">{{ hospitals|length }} hospitals, {{ user_count }} registered patients</p></div>
+    <a class="btn" href="{{ url_for('admin_add') }}">Add hospital</a>
+</div>
+
+<div class="table-wrap">
+<table class="compare-table">
+    <tr><th>Name</th><th>City</th><th>Specialities</th><th>Rating</th><th>Actions</th></tr>
+    {% for h in hospitals %}
+    <tr>
+        <td>{{ h.name }}</td><td>{{ h.city }}</td><td>{{ h.specialities.replace(',', ', ') }}</td><td>{{ h.rating }}</td>
+        <td class="actions">
+            <a href="{{ url_for('admin_edit', hospital_id=h.id) }}">Edit</a>
+            <form method="POST" action="{{ url_for('admin_delete', hospital_id=h.id) }}" data-confirm="Delete {{ h.name }}?">
+                <button type="submit" class="link-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No hospitals yet. Use "Add hospital" to start.</td></tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

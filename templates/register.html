@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register - Smart Healthcare{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h2>Create your account</h2>
+    <form method="POST">
+        <label>Full name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" minlength="6" required></label>
+        <label>Your city<input type="text" name="city" placeholder="e.g. Hyderabad"></label>
+        <button class="btn" type="submit">Register</button>
+    </form>
+    <p class="form-note">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

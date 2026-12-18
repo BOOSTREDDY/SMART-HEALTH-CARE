@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Compare - Smart Healthcare{% endblock %}
+{% block content %}
+<h2>Compare hospitals</h2>
+<div class="table-wrap">
+<table class="compare-table">
+    <tr><th></th>{% for h in hospitals %}<th><a href="{{ url_for('hospital_detail', hospital_id=h.id) }}">{{ h.name }}</a></th>{% endfor %}</tr>
+    <tr><th>Rating</th>{% for h in hospitals %}<td>{{ h.rating }} / 5</td>{% endfor %}</tr>
+    <tr><th>City</th>{% for h in hospitals %}<td>{{ h.city }}</td>{% endfor %}</tr>
+    <tr><th>Beds</th>{% for h in hospitals %}<td>{{ h.beds }}</td>{% endfor %}</tr>
+    <tr><th>Emergency</th>{% for h in hospitals %}<td>{{ 'Yes, 24x7' if h.emergency else 'No' }}</td>{% endfor %}</tr>
+    <tr><th>Specialities</th>{% for h in hospitals %}<td>{{ h.specialities.replace(',', ', ') }}</td>{% endfor %}</tr>
+    <tr><th>Phone</th>{% for h in hospitals %}<td>{{ h.phone or '-' }}</td>{% endfor %}</tr>
+</table>
+</div>
+<a class="btn btn-ghost" href="{{ url_for('hospitals') }}">Back to hospitals</a>
+{% endblock %}
