@@ -2,9 +2,9 @@
 import mysql.connector
 
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "admin@123",
+    "host": "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
+    "user": "2YptK6dK3Yoyvz5.root",
+    "password": "kmwI9XLiHfIGDBbF",
     "database": "smart_healthcare",
 }
 
